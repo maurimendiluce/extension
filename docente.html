@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel docente · ¿Qué miro ahora?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="envoltorio ancho">
+      <div class="fila">
+        <h1>¿Qué miro ahora? · Panel docente</h1>
+        <div class="acciones" style="margin:0">
+          <span id="modo-demo" class="chip oculto">Modo demo</span>
+          <button id="btn-salir" class="btn liso chico oculto" type="button">Salir</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ingreso -->
+  <main id="v-login" class="envoltorio portada">
+    <h2>Ingresá para crear una sala</h2>
+    <p class="suave">Usá la cuenta de tu proyecto de Supabase. Si primero querés ver cómo funciona, probá con datos de ejemplo.</p>
+    <form id="form-login" class="tarjeta" style="max-width:420px">
+      <div class="campo"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="campo"><label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" required></div>
+      <p id="error-login" class="error" role="alert"></p>
+      <button class="btn verde" type="submit">Ingresar</button>
+    </form>
+    <p id="sin-config" class="aviso oculto">Todavía falta configurar Supabase en <code>js/config.js</code>. Mientras tanto podés usar el modo demo.</p>
+    <div class="acciones"><button id="btn-demo" class="btn liso" type="button">Probar con datos de ejemplo</button></div>
+  </main>
+
+  <!-- Panel -->
+  <main id="v-panel" class="envoltorio ancho oculto">
+    <section id="barra-sala" class="panel">
+      <div class="control">
+        <label for="sel-sala" style="margin:0">Sala</label>
+        <select id="sel-sala" style="width:auto;min-width:220px"></select>
+        <form id="form-nueva" class="control" style="margin:0">
+          <input id="nombre-sala" type="text" placeholder="Nombre (opcional)" maxlength="40" style="width:220px">
+          <button class="btn verde chico" type="submit">Nueva sala</button>
+        </form>
+      </div>
+      <p id="error-panel" class="error" role="alert"></p>
+    </section>
+
+    <section id="info-sala" class="panel oculto">
+      <div class="cols dos">
+        <div>
+          <p class="suave" style="margin-bottom:2px">Código de sala</p>
+          <div id="codigo" class="codigo-sala"></div>
+          <p class="chico suave">Los chicos entran a <strong id="link"></strong></p>
+        </div>
+        <div>
+          <div class="acciones">
+            <button id="btn-visibles" class="btn" type="button"></button>
+            <button id="btn-abierta" class="btn liso" type="button"></button>
+            <button id="btn-csv" class="btn liso" type="button">Descargar CSV</button>
+            <button id="btn-borrar" class="btn liso" type="button">Borrar sala</button>
+          </div>
+          <p id="estado-visibles" class="chico suave"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="analisis" class="oculto">
+      <div class="pestanas" role="tablist" id="pestanas">
+        <button data-t="participantes" aria-selected="true">Participantes</button>
+        <button data-t="matriz" aria-selected="false">Matriz</button>
+        <button data-t="mapa" aria-selected="false">Mapa</button>
+        <button data-t="recs" aria-selected="false">Recomendaciones</button>
+        <button data-t="k" aria-selected="false">¿Cuántos k?</button>
+      </div>
+
+      <div id="controles" class="control oculto">
+        <label for="sel-modo" style="margin:0">Modelo</label>
+        <select id="sel-modo" style="width:auto">
+          <option value="centrado">Centrado por usuario</option>
+          <option value="ceros">Ceros como puntaje (como el notebook)</option>
+        </select>
+        <label for="rango-k" style="margin:0 0 0 8px">k</label>
+        <input id="rango-k" type="range" min="1" max="5" value="3">
+        <span id="k-valor" class="k-valor">3</span>
+      </div>
+
+      <div id="t-participantes"></div>
+      <div id="t-matriz" class="oculto"></div>
+      <div id="t-mapa" class="oculto"></div>
+      <div id="t-recs" class="oculto"></div>
+      <div id="t-k" class="oculto"></div>
+    </section>
+    <div style="height:60px"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/svd.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/viz.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/docente.js"></script>
+</body>
+</html>

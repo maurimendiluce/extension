@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Qué miro ahora? · Puntuá películas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- 1. Entrar a la sala -->
+  <section id="v-unirse" class="envoltorio portada">
+    <h1>¿Qué miro ahora?</h1>
+    <div class="cinta" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span class="nv"></span></div>
+    <p>Vas a puntuar películas y series. Con tus puntajes y los de tu clase vamos a probar cómo funciona un recomendador.</p>
+    <form id="form-unirse" class="tarjeta" autocomplete="off">
+      <div class="campo">
+        <label for="sala">Código de sala</label>
+        <input id="sala" type="text" maxlength="8" autocapitalize="characters" inputmode="text" required>
+      </div>
+      <div class="campo">
+        <label for="apodo">Tu apodo</label>
+        <input id="apodo" type="text" maxlength="20" required>
+        <span class="chico suave">Usá un apodo, no tu nombre completo.</span>
+      </div>
+      <p id="error-unirse" class="error" role="alert"></p>
+      <button class="btn verde" type="submit">Entrar</button>
+    </form>
+    <p id="sin-config" class="aviso oculto">Falta configurar la conexión con Supabase. Completá <code>js/config.js</code>.</p>
+  </section>
+
+  <!-- 2. Puntuar y ver resultados -->
+  <div id="v-sala" class="oculto">
+    <header class="barra">
+      <div class="envoltorio">
+        <div class="fila">
+          <strong id="quien"></strong>
+          <span id="contador" class="suave chico"></span>
+        </div>
+        <div class="progreso" aria-hidden="true"><div id="barra-prog" style="width:0"></div></div>
+      </div>
+    </header>
+    <main class="envoltorio">
+      <div class="pestanas" role="tablist">
+        <button id="t-puntuar" role="tab" aria-selected="true">Puntuar</button>
+        <button id="t-resultados" role="tab" aria-selected="false" disabled>Resultados</button>
+      </div>
+
+      <section id="p-puntuar">
+        <div class="ok" id="aviso-listo">Tus puntajes se guardan solos. Cuando termines, esperá a que el docente habilite los resultados.</div>
+        <div class="leyenda"><span>1 = no me gustó</span><span>5 = me encantó</span><span>Si no la viste, dejala en «No la vi»</span></div>
+        <div id="lista-pelis" class="lista-pelis"></div>
+      </section>
+
+      <section id="p-resultados" class="oculto">
+        <div id="res-vacio" class="aviso oculto"></div>
+        <div id="res-contenido" class="oculto">
+          <div class="cols dos">
+            <div class="tarjeta">
+              <h2>Te podría gustar</h2>
+              <p class="suave chico">Películas que no viste, con el puntaje que predice el modelo.</p>
+              <ul id="recs" class="rec-lista"></ul>
+            </div>
+            <div class="tarjeta">
+              <h2>Tu gemelo de gustos</h2>
+              <p id="gemelo-nombre" class="gemelo"></p>
+              <p id="gemelo-detalle" class="suave"></p>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>El mapa de la clase</h2>
+            <p class="suave">Cada círculo es una persona y cada rombo una película. Cerca = gustos parecidos. Vos sos el círculo oscuro; tu gemelo tiene un aro.</p>
+            <div class="control">
+              <label for="k" style="margin:0">Categorías ocultas (k)</label>
+              <input id="k" type="range" min="2" max="5" value="3">
+              <span id="k-valor" class="k-valor">3</span>
+            <p class="suave chico nota">Cambiar k modifica tus recomendaciones y tu gemelo, no el mapa.</p>
+            </div>
+            <canvas id="mapa" data-h="560" aria-label="Mapa 2D de usuarios y películas"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/svd.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/viz.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/alumno.js"></script>
+</body>
+</html>
